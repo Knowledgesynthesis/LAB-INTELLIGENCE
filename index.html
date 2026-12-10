@@ -2,11 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Diagnostic Reasoning & Lab Stewardship Educational Platform" />
-    <meta name="theme-color" content="#0f172a" />
-    <title>Lab Intelligence</title>
+    <title>Lab Intelligence — diagnostic reasoning &amp; lab stewardship</title>
+    <meta
+      name="description"
+      content="Interactive, evidence-based course: pre-test probability, likelihood ratios, Bayesian updating, ROC curves, test thresholds, biological variation and laboratory stewardship."
+    />
+    <meta property="og:title" content="Lab Intelligence" />
+    <meta
+      property="og:description"
+      content="Learn to interpret tests like an expert: interactive labs, branching cases and practice built on current evidence."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Apply the saved theme before first paint to avoid a light/dark flash.
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('lab-intelligence-v2') || '{}');
+          var theme = (saved.state && saved.state.theme) || 'system';
+          var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

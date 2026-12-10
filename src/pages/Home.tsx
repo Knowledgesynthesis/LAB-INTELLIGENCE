@@ -1,212 +1,164 @@
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import {
-  Calculator,
-  Activity,
-  TrendingUp,
-  GitBranch,
-  Shield,
-  BookOpen,
-  CheckSquare,
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight, CircleCheck, Clock, FlaskConical, Stethoscope } from 'lucide-react';
+import { Link } from 'react-router';
+import { CasscellsHook } from '@/components/home/CasscellsHook';
+import { ButtonLink } from '@/components/ui/Button';
+import { Cite } from '@/components/ui/Cite';
+import { MorganChart } from '@/components/viz/MorganChart';
+import { cases } from '@/data/cases';
+import { curriculum } from '@/data/curriculum';
+import { labs } from '@/data/labs';
+import { useProgress } from '@/stores/progress';
+import { usePageTitle } from '@/lib/usePageTitle';
+
+const facts = [
+  { value: '23%', label: 'of physicians and students answered the question above correctly', source: 'manrai2014' as const },
+  { value: '44.8%', label: 'of indicated tests were not ordered in audits — underuse outnumbers overuse (20.6%)', source: 'zhi2013' as const },
+  { value: '795,000', label: 'Americans die or are permanently disabled each year after diagnostic errors', source: 'newmantoker2024' as const },
+];
 
 export default function Home() {
-  const features = [
-    {
-      title: 'Bayesian Updating Simulator',
-      description: 'Learn how test results update probability using likelihood ratios',
-      icon: Calculator,
-      path: '/bayesian',
-      color: 'text-blue-500'
-    },
-    {
-      title: 'Fagan Nomogram',
-      description: 'Visual tool for converting pre-test to post-test probability',
-      icon: Activity,
-      path: '/fagan',
-      color: 'text-green-500'
-    },
-    {
-      title: 'ROC Explorer',
-      description: 'Explore test performance across different thresholds',
-      icon: TrendingUp,
-      path: '/roc',
-      color: 'text-purple-500'
-    },
-    {
-      title: 'PPV/NPV Explorer',
-      description: 'See how predictive values change with prevalence',
-      icon: GitBranch,
-      path: '/ppv-npv',
-      color: 'text-orange-500'
-    },
-    {
-      title: 'Test Cascade Simulator',
-      description: 'Visualize consequences of unnecessary testing',
-      icon: GitBranch,
-      path: '/cascade',
-      color: 'text-red-500'
-    },
-    {
-      title: 'Stewardship Cases',
-      description: 'Practice diagnostic stewardship with interactive cases',
-      icon: Shield,
-      path: '/stewardship',
-      color: 'text-teal-500'
-    },
-    {
-      title: 'Learning Modules',
-      description: 'Structured curriculum on diagnostic reasoning',
-      icon: BookOpen,
-      path: '/modules',
-      color: 'text-indigo-500'
-    },
-    {
-      title: 'Assessment Hub',
-      description: 'Test your knowledge with questions and cases',
-      icon: CheckSquare,
-      path: '/assessment',
-      color: 'text-pink-500'
-    }
-  ];
+  usePageTitle();
+  const completed = useProgress((s) => s.completedLessons);
+  const caseRecords = useProgress((s) => s.cases);
+  const next = curriculum.lessons.find((l) => !completed[l.id]);
+  const started = Object.keys(completed).length > 0;
 
   return (
-    <div className="space-y-8">
-      {/* Hero Section */}
-      <div className="space-y-4">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Lab Intelligence
-        </h1>
-        <p className="text-xl text-muted-foreground max-w-3xl">
-          Master diagnostic reasoning and laboratory stewardship through interactive simulations
-          and evidence-based education
-        </p>
-      </div>
-
-      {/* Introduction Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Why Lab Intelligence?</CardTitle>
-          <CardDescription>
-            Evidence-based diagnostic decision support for clinicians at all levels
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p>
-            Clinicians struggle with appropriate test utilization and Bayesian reasoning.
-            Lab Intelligence provides a comprehensive platform to learn:
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="grid grid-cols-1 items-start gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <div className="lg:pt-6">
+          <p className="text-sm font-semibold text-accent">Diagnostic reasoning and laboratory stewardship</p>
+          <h1 className="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">Know what a test result really means.</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">
+            Twelve interactive lessons, nine labs and seven branching cases on base rates, likelihood ratios, thresholds, cut-offs, spurious results
+            and current guideline pathways. Every number is sourced.
           </p>
-          <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-            <li>Pre-test and post-test probability assessment</li>
-            <li>Likelihood ratios and test characteristics</li>
-            <li>Bayesian updating and clinical decision-making</li>
-            <li>Diagnostic stewardship principles</li>
-            <li>Test performance evaluation with ROC curves</li>
-            <li>Value-based and harm-based test evaluation</li>
-          </ul>
-        </CardContent>
-      </Card>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {next ? (
+              <ButtonLink to={`/learn/${next.id}`}>
+                {started ? `Continue: ${next.title}` : 'Start lesson 1'} <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+            ) : (
+              <ButtonLink to="/practice">
+                Course complete — practise <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+            )}
+            <ButtonLink to="/labs" variant="secondary">
+              Open the labs
+            </ButtonLink>
+          </div>
+        </div>
+        <CasscellsHook />
+      </section>
 
-      {/* Features Grid */}
-      <div>
-        <h2 className="text-2xl font-bold mb-6">Interactive Tools & Learning</h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <Link key={feature.path} to={feature.path}>
-                <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
-                  <CardHeader>
-                    <div className="flex items-center space-x-3">
-                      <Icon className={`h-6 w-6 ${feature.color}`} />
-                      <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    </div>
-                    <CardDescription>{feature.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button variant="ghost" className="w-full justify-between">
-                      Explore
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </CardContent>
-                </Card>
+      <section aria-labelledby="why-h" className="border-t border-line py-12">
+        <h2 id="why-h" className="text-2xl font-semibold tracking-tight text-ink">
+          Why this matters
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {facts.map((f) => (
+            <div key={f.value} className="rounded-2xl border border-line bg-card p-5">
+              <p className="tnum text-3xl font-semibold tracking-tight text-ink">{f.value}</p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-2">
+                {f.label} <Cite ids={f.source} />
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 rounded-2xl border border-line bg-card p-5">
+          <p className="text-base font-semibold text-ink">Clinicians’ estimates versus the evidence</p>
+          <p className="mb-4 mt-1 text-sm text-ink-2">
+            553 practitioners estimated the probability of disease in four common scenarios, before and after a test result{' '}
+            <Cite ids="morgan2021" />.
+          </p>
+          <MorganChart />
+        </div>
+      </section>
+
+      <section aria-labelledby="course-h" className="border-t border-line py-12">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="course-h" className="text-2xl font-semibold tracking-tight text-ink">
+            The course
+          </h2>
+          <Link to="/learn" className="text-sm font-medium text-accent underline-offset-2 hover:underline">
+            All lessons
+          </Link>
+        </div>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2">
+          {curriculum.units.map((u) => (
+            <li key={u.id} className="rounded-2xl border border-line bg-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink-2">Unit {u.id}</p>
+              <h3 className="mt-1 text-lg font-semibold text-ink">{u.title}</h3>
+              <ul className="mt-3 space-y-1">
+                {curriculum.lessons
+                  .filter((l) => l.unit === u.id)
+                  .map((l) => (
+                    <li key={l.id}>
+                      <Link to={`/learn/${l.id}`} className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-sunken">
+                        {completed[l.id] ? (
+                          <CircleCheck aria-label="Completed" className="size-4 shrink-0 text-good-ink" />
+                        ) : (
+                          <span aria-hidden className="size-4 shrink-0 rounded-full border-2 border-line" />
+                        )}
+                        <span className="flex-1 text-[0.95rem] text-ink group-hover:text-accent">{l.title}</span>
+                        <span className="tnum flex items-center gap-1 text-xs text-ink-2">
+                          <Clock aria-hidden className="size-3" />
+                          {l.minutes} min
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="labs-h" className="border-t border-line py-12">
+        <h2 id="labs-h" className="text-2xl font-semibold tracking-tight text-ink">
+          Labs
+        </h2>
+        <p className="mt-1 text-ink-2">Tools to explore the ideas with real test data.</p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {labs.map((l) => (
+            <li key={l.id}>
+              <Link to={`/labs/${l.id}`} className="group flex h-full gap-3 rounded-2xl border border-line bg-card p-4 hover:border-accent/50">
+                <FlaskConical aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+                <span>
+                  <span className="block font-semibold text-ink group-hover:text-accent">{l.title}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-ink-2">{l.summary}</span>
+                </span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cases-h" className="border-t border-line py-12">
+        <h2 id="cases-h" className="text-2xl font-semibold tracking-tight text-ink">
+          Cases
+        </h2>
+        <p className="mt-1 text-ink-2">Branching scenarios where every order has consequences.</p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {cases.map((c) => {
+            const rec = caseRecords[c.id];
+            return (
+              <li key={c.id}>
+                <Link to={`/cases/${c.id}`} className="group flex h-full gap-3 rounded-2xl border border-line bg-card p-4 hover:border-accent/50">
+                  <Stethoscope aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink group-hover:text-accent">{c.title}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-ink-2">{c.summary}</span>
+                    <span className="tnum mt-2 block text-xs text-ink-2">
+                      {c.setting} · {c.minutes} min{rec ? ` · best ${rec.good}/${rec.total}` : ''}
+                    </span>
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </div>
-      </div>
-
-      {/* Quick Start */}
-      <Card className="bg-primary/5">
-        <CardHeader>
-          <CardTitle>Quick Start Guide</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="flex items-start space-x-3">
-            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm">
-              1
-            </div>
-            <div>
-              <p className="font-medium">Start with the Bayesian Simulator</p>
-              <p className="text-sm text-muted-foreground">
-                Learn how likelihood ratios update probabilities
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start space-x-3">
-            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm">
-              2
-            </div>
-            <div>
-              <p className="font-medium">Explore the ROC and PPV/NPV tools</p>
-              <p className="text-sm text-muted-foreground">
-                Understand test characteristics and their clinical implications
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start space-x-3">
-            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm">
-              3
-            </div>
-            <div>
-              <p className="font-medium">Practice with Stewardship Cases</p>
-              <p className="text-sm text-muted-foreground">
-                Apply your knowledge to realistic clinical scenarios
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start space-x-3">
-            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm">
-              4
-            </div>
-            <div>
-              <p className="font-medium">Test yourself with Assessments</p>
-              <p className="text-sm text-muted-foreground">
-                Validate your understanding with MCQs and case-based questions
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Disclaimer */}
-      <Card className="border-orange-500/50 bg-orange-500/5">
-        <CardHeader>
-          <CardTitle className="text-orange-600 dark:text-orange-400">
-            Educational Use Only
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            This platform uses synthetic data and is designed for educational purposes only.
-            All test characteristics are based on evidence-based diagnostic literature but should
-            not be used for actual clinical decision-making. Always consult current clinical
-            guidelines and institutional protocols for patient care.
-          </p>
-        </CardContent>
-      </Card>
+        </ul>
+      </section>
     </div>
   );
 }

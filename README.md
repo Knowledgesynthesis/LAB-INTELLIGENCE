@@ -1,97 +1,52 @@
 # Lab Intelligence
 
-A comprehensive educational platform for teaching diagnostic reasoning and laboratory stewardship to clinicians.
+Interactive course in diagnostic reasoning and laboratory stewardship: what a result means, when a test is worth ordering, and when the result itself is wrong.
 
-## Features
+**Live:** https://lab-intelligence.vercel.app
 
-- **Interactive Simulators**: Bayesian updating, Fagan nomogram, ROC curves, PPV/NPV explorer
-- **Test Cascade Visualization**: See the impact of unnecessary testing
-- **Stewardship Cases**: Practice evidence-based test ordering
-- **Learning Modules**: Structured curriculum on diagnostic reasoning
-- **Assessment Hub**: Test your knowledge with MCQs and case-based questions
-- **Glossary**: Comprehensive reference of key terms
-- **Mobile-First**: Responsive design optimized for all devices
-- **Dark Mode**: Eye-friendly dark theme enabled by default
-- **Offline Capable**: Progressive Web App with offline support
+## What's inside
 
-## Getting Started
+| | |
+|---|---|
+| **12 lessons in 4 units** | Probability foundations · Bayesian reasoning · Reading the numbers · Stewardship in practice. Each lesson mixes short explanations, live widgets and retrieval-practice questions with explained feedback. |
+| **9 labs** | Bayes calculator with a 1,000-person icon array, predictive values vs prevalence, Fagan nomogram with chained results, combining tests (with correlation), test/treatment thresholds, ROC explorer, reference change values, a pre-analytic error detective game, and alert burden/calibration. |
+| **7 branching cases** | Chest pain (hs-troponin pathways), pleuritic pain (PERC, YEARS, age-adjusted D-dimer), pneumonia to septic shock (cultures, procalcitonin), bacteriuria and delirium, C. difficile testing, biotin interference, adrenal incidentaloma. Every decision is rated best / acceptable / low value / harmful, with the evidence. |
+| **Practice** | Interleaved 10-question quiz, practice by lesson, review of missed questions, and an unlimited calculation gym. |
+| **Reference** | Formulas, likelihood-ratio guide, accuracy of common tests, interval LRs, biological variation and RCVs, glossary, and the full source list. |
 
-### Prerequisites
+Progress, theme and answers are stored locally in the browser. The app installs as a PWA and works offline.
 
-- Node.js 18+ and npm
+## Evidence policy
 
-### Installation
+- Every figure and recommendation is tied to a source in [`src/data/sources.ts`](src/data/sources.ts), each with a PubMed ID or DOI that was checked against PubMed. Content was last reviewed in **December 2026** (2026 AHA/ACC pulmonary embolism guideline, Surviving Sepsis Campaign 2026, ESC/ACC/AHA chest-pain and ACS guidelines, IDSA, ESE/ENSAT, and others).
+- Calculations are pure functions in [`src/lib/math`](src/lib/math) with unit and property tests. Numeric quiz answers are recomputed from first principles in the test suite.
+- Content tests fail the build if a cited source is missing, a case path dead-ends, a lesson lacks questions, or a correct answer is given away by its length. Answer options are shown in random order.
+
+## Development
+
+Requires Node 22.22 or later.
 
 ```bash
 npm install
+npm run dev          # http://localhost:5173
+npm run check        # typecheck + lint + unit tests
+npm run build        # production build in dist/
+npm run test:e2e     # Playwright: every route on desktop and mobile, axe (light and dark), user flows
 ```
 
-### Development
+The end-to-end suite builds nothing itself: run `npm run build` first; it serves `dist/` with `vite preview`.
 
-```bash
-npm run dev
+## Stack
+
+React 19, React Router 8, TypeScript 6, Vite 8, Tailwind CSS 4, Zustand, vite-plugin-pwa. Charts are hand-built SVG components in [`src/components/viz`](src/components/viz). Tests: Vitest, Playwright and axe-core. Deployed on Vercel from `main` (`vercel.json` rewrites routes to the single-page app).
+
+```
+src/
+  lessons/   one file per lesson         labs/     interactive labs
+  data/      sources, questions, cases, reference tables
+  lib/math/  probability, thresholds, ROC, variation (tested)
+  components/viz, widgets, ui            pages/    routes
+e2e/         Playwright specs
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Build
-
-```bash
-npm run build
-```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Technology Stack
-
-- **Frontend**: React 18 with TypeScript
-- **Styling**: Tailwind CSS with shadcn/ui components
-- **Charts**: Recharts and D3.js
-- **Routing**: React Router v6
-- **State Management**: Zustand
-- **Build Tool**: Vite
-- **PWA**: vite-plugin-pwa with Workbox
-
-## Educational Content
-
-This platform is designed for:
-- Medical students (MS2-MS4)
-- Residents and fellows
-- Attending physicians
-- Laboratory stewards
-
-### Key Topics
-
-1. **Diagnostic Reasoning Foundations**
-   - Pre-test and post-test probability
-   - Sensitivity, specificity, likelihood ratios
-   - Bayesian updating
-
-2. **Test Performance**
-   - ROC curves and AUC
-   - PPV/NPV vs prevalence
-   - Threshold selection
-
-3. **Diagnostic Stewardship**
-   - Test cascades and their harms
-   - Choosing Wisely principles
-   - Evidence-based test ordering
-
-4. **Clinical Decision Support**
-   - Diagnostic algorithms
-   - Informatics principles
-   - Pre-analytic considerations
-
-## Disclaimer
-
-**FOR EDUCATIONAL USE ONLY**
-
-This platform uses synthetic data and is designed for educational purposes only. All test characteristics are based on evidence-based diagnostic literature but should not be used for actual clinical decision-making. Always consult current clinical guidelines and institutional protocols for patient care.
-
-## License
-
-Educational use only. Not for clinical decision-making.
+A learning tool, not clinical advice: apply local protocols and clinical judgment.
