@@ -1,175 +1,134 @@
-import { TestCharacteristics } from '../types';
+import type { SourceId } from './sources';
 
-/**
- * Synthetic test characteristics based on evidence-based diagnostic literature
- * Sources: ACP High-Value Care, UpToDate, Evidence-Based Diagnosis texts
- */
+/** Published accuracy estimates used throughout the course (all verified against the source). */
+export interface TestAccuracy {
+  id: string;
+  test: string;
+  target: string;
+  setting: string;
+  sensitivity: number;
+  specificity: number;
+  /** typical pre-test probability in that setting, used as a lab default */
+  typicalPrevalence: number;
+  note?: string;
+  source: SourceId;
+}
 
-export const diagnosticTests: TestCharacteristics[] = [
+export const testLibrary: TestAccuracy[] = [
   {
-    id: 'troponin',
-    name: 'High-Sensitivity Troponin',
-    sensitivity: 0.95,
-    specificity: 0.85,
-    lrPositive: 6.33,
-    lrNegative: 0.06,
-    description: 'Cardiac troponin for acute coronary syndrome diagnosis',
-    category: 'cardiac',
-    references: [
-      'Roffi M, et al. 2015 ESC Guidelines for NSTEMI. Eur Heart J 2016',
-      'High-sensitivity cardiac troponin for ACS. JAMA 2018'
-    ]
+    id: 'radt',
+    test: 'Rapid strep antigen test',
+    target: 'Group A strep pharyngitis',
+    setting: 'Children with sore throat',
+    sensitivity: 0.856,
+    specificity: 0.954,
+    typicalPrevalence: 0.3,
+    note: 'Cochrane: 105 studies, 58,244 children; median prevalence 29.5%.',
+    source: 'cohen2016',
   },
   {
-    id: 'ddimer-standard',
-    name: 'D-Dimer (Standard)',
-    sensitivity: 0.95,
-    specificity: 0.50,
-    lrPositive: 1.90,
-    lrNegative: 0.10,
-    description: 'D-Dimer for pulmonary embolism or DVT (high sensitivity, low specificity)',
-    category: 'hematologic',
-    references: [
-      'Wells PS, et al. D-dimer in PE. JAMA 2006',
-      'Raja AS, et al. D-dimer for PE. Ann Emerg Med 2015'
-    ]
+    id: 'covid-ag-sympt',
+    test: 'SARS-CoV-2 rapid antigen',
+    target: 'SARS-CoV-2 infection',
+    setting: 'Symptomatic people',
+    sensitivity: 0.73,
+    specificity: 0.991,
+    typicalPrevalence: 0.2,
+    source: 'dinnes2022',
   },
   {
-    id: 'ddimer-age-adjusted',
-    name: 'D-Dimer (Age-Adjusted)',
-    sensitivity: 0.92,
-    specificity: 0.65,
-    lrPositive: 2.63,
-    lrNegative: 0.12,
-    description: 'Age-adjusted D-Dimer cutoff (age × 10 μg/L for age >50)',
-    category: 'hematologic',
-    references: [
-      'Righini M, et al. Age-adjusted D-dimer. JAMA 2014'
-    ]
+    id: 'covid-ag-asympt',
+    test: 'SARS-CoV-2 rapid antigen',
+    target: 'SARS-CoV-2 infection',
+    setting: 'Asymptomatic screening',
+    sensitivity: 0.547,
+    specificity: 0.997,
+    typicalPrevalence: 0.01,
+    source: 'dinnes2022',
   },
   {
     id: 'bnp',
-    name: 'B-Type Natriuretic Peptide (BNP)',
-    sensitivity: 0.90,
+    test: 'BNP ≥100 pg/mL',
+    target: 'Heart failure',
+    setting: 'Emergency department, acute dyspnoea',
+    sensitivity: 0.9,
     specificity: 0.76,
-    lrPositive: 3.75,
-    lrNegative: 0.13,
-    description: 'BNP for heart failure diagnosis',
-    category: 'cardiac',
-    references: [
-      'Maisel A, et al. BNP for heart failure. NEJM 2002'
-    ]
+    typicalPrevalence: 0.47,
+    note: 'Breathing Not Properly study (n = 1,586).',
+    source: 'maisel2002',
   },
   {
-    id: 'crp',
-    name: 'C-Reactive Protein (CRP)',
-    sensitivity: 0.80,
-    specificity: 0.60,
-    lrPositive: 2.00,
-    lrNegative: 0.33,
-    description: 'CRP for inflammation (non-specific marker)',
-    category: 'infectious',
-    references: [
-      'Pepys MB, et al. CRP: a critical update. J Clin Invest 2003'
-    ]
+    id: 'pct',
+    test: 'Procalcitonin',
+    target: 'Sepsis vs non-infectious SIRS',
+    setting: 'Critically ill adults',
+    sensitivity: 0.77,
+    specificity: 0.79,
+    typicalPrevalence: 0.5,
+    note: 'Very high heterogeneity (I² 96%); thresholds varied between studies.',
+    source: 'wacker2013',
   },
   {
-    id: 'procalcitonin',
-    name: 'Procalcitonin',
-    sensitivity: 0.85,
-    specificity: 0.70,
-    lrPositive: 2.83,
-    lrNegative: 0.21,
-    description: 'Procalcitonin for bacterial infection vs viral',
-    category: 'infectious',
-    references: [
-      'Schuetz P, et al. Procalcitonin for bacterial infections. Lancet Infect Dis 2013'
-    ]
+    id: 'ddimer',
+    test: 'D-dimer (ELISA)',
+    target: 'Pulmonary embolism',
+    setting: 'Suspected PE',
+    sensitivity: 0.95,
+    specificity: 0.39,
+    typicalPrevalence: 0.15,
+    note: 'Specificity derived from the reported LR− of 0.13. Specificity falls with age.',
+    source: 'stein2004',
   },
   {
-    id: 'tsh',
-    name: 'Thyroid-Stimulating Hormone (TSH)',
-    sensitivity: 0.98,
-    specificity: 0.92,
-    lrPositive: 12.25,
-    lrNegative: 0.02,
-    description: 'TSH for thyroid dysfunction screening',
-    category: 'endocrine',
-    references: [
-      'Garber JR, et al. Thyroid function tests. Endocr Pract 2012'
-    ]
+    id: 'ddimer-conv-80',
+    test: 'D-dimer, fixed 500 cut-off',
+    target: 'Venous thromboembolism',
+    setting: 'Age > 80 years',
+    sensitivity: 0.996,
+    specificity: 0.147,
+    typicalPrevalence: 0.15,
+    source: 'schouten2013',
+  },
+  {
+    id: 'ddimer-age-80',
+    test: 'D-dimer, age-adjusted cut-off',
+    target: 'Venous thromboembolism',
+    setting: 'Age > 80 years',
+    sensitivity: 0.97,
+    specificity: 0.352,
+    typicalPrevalence: 0.15,
+    source: 'schouten2013',
+  },
+  {
+    id: 'perc',
+    test: 'PERC (any criterion present = positive)',
+    target: 'Pulmonary embolism',
+    setting: 'ED patients with low gestalt',
+    sensitivity: 0.96,
+    specificity: 0.27,
+    typicalPrevalence: 0.05,
+    note: 'First validation cohort. Valid only when pre-test probability is <15%.',
+    source: 'kline2004',
   },
   {
     id: 'hba1c',
-    name: 'Hemoglobin A1c',
-    sensitivity: 0.78,
-    specificity: 0.95,
-    lrPositive: 15.60,
-    lrNegative: 0.23,
-    description: 'HbA1c for diabetes diagnosis (≥6.5%)',
-    category: 'endocrine',
-    references: [
-      'ADA Standards of Medical Care in Diabetes 2023'
-    ]
+    test: 'HbA1c ≥6.5%',
+    target: 'Type 2 diabetes (vs OGTT)',
+    setting: 'Screening, African populations',
+    sensitivity: 0.577,
+    specificity: 0.923,
+    typicalPrevalence: 0.08,
+    note: 'HbA1c misses many people diagnosed by OGTT; performance varies by population.',
+    source: 'chivese2022',
   },
-  {
-    id: 'hiv-elisa',
-    name: 'HIV ELISA (4th Generation)',
-    sensitivity: 0.999,
-    specificity: 0.995,
-    lrPositive: 199.80,
-    lrNegative: 0.001,
-    description: 'Fourth-generation HIV immunoassay',
-    category: 'infectious',
-    references: [
-      'CDC HIV Testing Guidelines 2022'
-    ]
-  },
-  {
-    id: 'rapid-strep',
-    name: 'Rapid Strep Test',
-    sensitivity: 0.86,
-    specificity: 0.95,
-    lrPositive: 17.20,
-    lrNegative: 0.15,
-    description: 'Rapid antigen test for Group A Streptococcus',
-    category: 'infectious',
-    references: [
-      'Shulman ST, et al. Strep pharyngitis. Clin Infect Dis 2012'
-    ]
-  },
-  {
-    id: 'covid-pcr',
-    name: 'COVID-19 RT-PCR',
-    sensitivity: 0.95,
-    specificity: 0.99,
-    lrPositive: 95.00,
-    lrNegative: 0.05,
-    description: 'RT-PCR for SARS-CoV-2 detection',
-    category: 'infectious',
-    references: [
-      'CDC COVID-19 Testing Guidelines 2023'
-    ]
-  },
-  {
-    id: 'covid-antigen',
-    name: 'COVID-19 Rapid Antigen',
-    sensitivity: 0.75,
-    specificity: 0.97,
-    lrPositive: 25.00,
-    lrNegative: 0.26,
-    description: 'Rapid antigen test for SARS-CoV-2',
-    category: 'infectious',
-    references: [
-      'FDA Antigen Test Guidelines 2023'
-    ]
-  }
 ];
 
-export function getTestById(id: string): TestCharacteristics | undefined {
-  return diagnosticTests.find(test => test.id === id);
-}
+export const testById = (id: string) => testLibrary.find((t) => t.id === id);
 
-export function getTestsByCategory(category: TestCharacteristics['category']): TestCharacteristics[] {
-  return diagnosticTests.filter(test => test.category === category);
-}
+/** Interval likelihood ratios for serum ferritin, iron deficiency in anaemic adults > 65 y (bone-marrow reference). */
+export const ferritinIntervals: Array<{ range: string; lr: number }> = [
+  { range: '≤18 µg/L', lr: 41.47 },
+  { range: '>18–45 µg/L', lr: 3.12 },
+  { range: '>45–100 µg/L', lr: 0.46 },
+  { range: '>100 µg/L', lr: 0.13 },
+];

@@ -1,156 +1,44 @@
-import { GlossaryTerm } from '../types';
+export interface Term {
+  term: string;
+  definition: string;
+  /** lesson id where the idea is taught */
+  lesson?: string;
+}
 
-export const glossaryTerms: GlossaryTerm[] = [
-  {
-    id: 'sensitivity',
-    term: 'Sensitivity',
-    definition: 'The probability that a test is positive when disease is present. Also called the true positive rate.',
-    example: 'A test with 90% sensitivity will be positive in 90 out of 100 patients who have the disease.',
-    relatedTerms: ['specificity', 'true-positive-rate', 'false-negative-rate'],
-    formula: 'Sensitivity = TP / (TP + FN)'
-  },
-  {
-    id: 'specificity',
-    term: 'Specificity',
-    definition: 'The probability that a test is negative when disease is absent. Also called the true negative rate.',
-    example: 'A test with 95% specificity will be negative in 95 out of 100 patients who do not have the disease.',
-    relatedTerms: ['sensitivity', 'true-negative-rate', 'false-positive-rate'],
-    formula: 'Specificity = TN / (TN + FP)'
-  },
-  {
-    id: 'lr-positive',
-    term: 'Positive Likelihood Ratio (LR+)',
-    definition: 'The ratio of the probability of a positive test in patients with disease versus without disease. Indicates how much a positive test increases the odds of disease.',
-    example: 'An LR+ of 10 means a positive test makes disease 10 times more likely.',
-    relatedTerms: ['lr-negative', 'sensitivity', 'specificity', 'post-test-odds'],
-    formula: 'LR+ = Sensitivity / (1 - Specificity)'
-  },
-  {
-    id: 'lr-negative',
-    term: 'Negative Likelihood Ratio (LR−)',
-    definition: 'The ratio of the probability of a negative test in patients with disease versus without disease. Indicates how much a negative test decreases the odds of disease.',
-    example: 'An LR− of 0.1 means a negative test makes disease 10 times less likely.',
-    relatedTerms: ['lr-positive', 'sensitivity', 'specificity', 'post-test-odds'],
-    formula: 'LR− = (1 - Sensitivity) / Specificity'
-  },
-  {
-    id: 'ppv',
-    term: 'Positive Predictive Value (PPV)',
-    definition: 'The probability that disease is present when the test is positive. Depends on disease prevalence.',
-    example: 'A PPV of 80% means that 80 out of 100 patients with a positive test actually have the disease.',
-    relatedTerms: ['npv', 'prevalence', 'sensitivity', 'specificity'],
-    formula: 'PPV = (Sens × Prev) / [(Sens × Prev) + ((1−Spec) × (1−Prev))]'
-  },
-  {
-    id: 'npv',
-    term: 'Negative Predictive Value (NPV)',
-    definition: 'The probability that disease is absent when the test is negative. Depends on disease prevalence.',
-    example: 'An NPV of 99% means that 99 out of 100 patients with a negative test do not have the disease.',
-    relatedTerms: ['ppv', 'prevalence', 'sensitivity', 'specificity'],
-    formula: 'NPV = (Spec × (1−Prev)) / [(Spec × (1−Prev)) + ((1−Sens) × Prev)]'
-  },
-  {
-    id: 'pre-test-probability',
-    term: 'Pre-Test Probability',
-    definition: 'The probability of disease before performing a diagnostic test. Based on prevalence, clinical presentation, and risk factors.',
-    example: 'A patient with typical angina has a 70% pre-test probability of coronary artery disease.',
-    relatedTerms: ['post-test-probability', 'prevalence', 'bayesian-reasoning'],
-  },
-  {
-    id: 'post-test-probability',
-    term: 'Post-Test Probability',
-    definition: 'The probability of disease after incorporating a test result. Calculated using Bayesian updating.',
-    example: 'After a positive troponin (LR+ = 6), a 30% pre-test probability becomes 72% post-test probability.',
-    relatedTerms: ['pre-test-probability', 'lr-positive', 'lr-negative', 'bayesian-reasoning'],
-  },
-  {
-    id: 'prevalence',
-    term: 'Prevalence',
-    definition: 'The proportion of people in a population who have a disease at a specific time. Strongly influences PPV and NPV.',
-    example: 'If 1 in 1000 people have a disease, the prevalence is 0.1%.',
-    relatedTerms: ['pre-test-probability', 'ppv', 'npv'],
-  },
-  {
-    id: 'bayesian-reasoning',
-    term: 'Bayesian Reasoning',
-    definition: 'A method of updating probabilities based on new information (test results). Uses likelihood ratios to convert pre-test to post-test probability.',
-    example: 'Starting with 40% pre-test probability, a test with LR+ of 5 gives post-test probability of 77%.',
-    relatedTerms: ['pre-test-probability', 'post-test-probability', 'lr-positive', 'lr-negative'],
-    formula: 'Post-test odds = Pre-test odds × LR'
-  },
-  {
-    id: 'roc-curve',
-    term: 'ROC Curve',
-    definition: 'Receiver Operating Characteristic curve showing trade-off between sensitivity and specificity at different test thresholds.',
-    example: 'A troponin cutoff of 14 ng/L has higher sensitivity but lower specificity than 50 ng/L.',
-    relatedTerms: ['auc', 'sensitivity', 'specificity', 'threshold'],
-  },
-  {
-    id: 'auc',
-    term: 'Area Under Curve (AUC)',
-    definition: 'The area under the ROC curve. Ranges from 0.5 (no discrimination) to 1.0 (perfect discrimination).',
-    example: 'An AUC of 0.85 indicates good diagnostic accuracy.',
-    relatedTerms: ['roc-curve', 'sensitivity', 'specificity'],
-  },
-  {
-    id: 'diagnostic-stewardship',
-    term: 'Diagnostic Stewardship',
-    definition: 'Coordinated guidance and interventions to improve appropriate test use, reduce waste, and minimize patient harm from unnecessary testing.',
-    example: 'Implementing order sets that require clinical criteria before ordering D-dimer.',
-    relatedTerms: ['test-cascade', 'choosing-wisely', 'false-positive-cascade'],
-  },
-  {
-    id: 'test-cascade',
-    term: 'Test Cascade',
-    definition: 'A sequence of additional tests triggered by an initial abnormal result, often due to false positives, leading to increased cost and potential harm.',
-    example: 'An incidental thyroid nodule found on CT leads to ultrasound, FNA, surgery for benign disease.',
-    relatedTerms: ['diagnostic-stewardship', 'false-positive', 'overdiagnosis'],
-  },
-  {
-    id: 'false-positive',
-    term: 'False Positive',
-    definition: 'A positive test result in a patient who does not have the disease.',
-    example: 'A positive D-dimer in an elderly patient without PE due to age and comorbidities.',
-    relatedTerms: ['specificity', 'ppv', 'test-cascade'],
-  },
-  {
-    id: 'false-negative',
-    term: 'False Negative',
-    definition: 'A negative test result in a patient who has the disease.',
-    example: 'A negative rapid strep test in a patient with streptococcal pharyngitis.',
-    relatedTerms: ['sensitivity', 'npv'],
-  },
-  {
-    id: 'pre-analytic-error',
-    term: 'Pre-Analytic Error',
-    definition: 'Errors occurring before laboratory analysis, such as improper specimen collection, handling, or transport.',
-    example: 'Hemolysis from difficult blood draw falsely elevating potassium levels.',
-    relatedTerms: ['analytic-error', 'post-analytic-error'],
-  },
-  {
-    id: 'choosing-wisely',
-    term: 'Choosing Wisely',
-    definition: 'An initiative identifying tests and procedures that are commonly overused and of little value to patients.',
-    example: 'Avoiding routine preoperative testing in low-risk patients undergoing low-risk surgery.',
-    relatedTerms: ['diagnostic-stewardship', 'high-value-care'],
-  },
-  {
-    id: 'fagan-nomogram',
-    term: 'Fagan Nomogram',
-    definition: 'A graphical tool for converting pre-test probability to post-test probability using likelihood ratios.',
-    example: 'Draw a line from 30% pre-test probability through LR+ of 5 to find ~72% post-test probability.',
-    relatedTerms: ['bayesian-reasoning', 'lr-positive', 'lr-negative'],
-  }
+export const glossary: Term[] = [
+  { term: 'Area under the ROC curve (AUC)', definition: 'Probability that a randomly chosen person with the disease has a more abnormal result than a randomly chosen person without it. Summarises ranking across all cut-offs; says nothing about calibration or PPV.', lesson: 'roc' },
+  { term: 'Base rate', definition: 'How common the condition is in the group being tested before any test result is known. Synonym in a population: prevalence; in an individual: pre-test probability.', lesson: 'base-rates' },
+  { term: 'Calibration', definition: 'Agreement between predicted and observed risk. A model can discriminate well (high AUC) yet be badly calibrated.', lesson: 'decision-support' },
+  { term: 'Cascade of care', definition: 'A chain of tests and treatments triggered by an initial, often low-value, test or incidental finding.', lesson: 'value' },
+  { term: 'Conditional dependence', definition: 'Correlation between two tests’ results within people who have (or do not have) the disease. Multiplying LRs of dependent tests overstates the evidence.', lesson: 'sequential' },
+  { term: 'Diagnostic threshold (test / treatment)', definition: 'Probabilities at which the best action changes: below the testing threshold, neither test nor treat; above the treatment threshold, treat without testing (Pauker & Kassirer).', lesson: 'thresholds' },
+  { term: 'Fagan nomogram', definition: 'Graphical form of Bayes’ theorem: a straight line from pre-test probability through the likelihood ratio gives the post-test probability.', lesson: 'sequential' },
+  { term: 'False negative / false positive', definition: 'A negative result in someone with the disease / a positive result in someone without it.', lesson: 'accuracy' },
+  { term: 'Hook effect', definition: 'Falsely low result in a one-step sandwich immunoassay when the analyte is extremely high (e.g. prolactin in macroprolactinoma). Dilution reveals the true value.', lesson: 'preanalytic' },
+  { term: 'Heterophile antibodies', definition: 'Patient antibodies that bridge assay antibodies and create false (usually high) immunoassay results such as troponin or hCG.', lesson: 'preanalytic' },
+  { term: 'Incorporation / verification bias', definition: 'Accuracy inflated because the test is part of the reference standard, or because only some patients (often test-positives) receive the reference standard.', lesson: 'accuracy' },
+  { term: 'Index of individuality', definition: 'CVI / CVG. Below about 0.6, population reference intervals are insensitive to meaningful change within one person; compare serial results instead.', lesson: 'variation' },
+  { term: 'Interval likelihood ratio', definition: 'Likelihood ratio for a range of results rather than for “above / below” a single cut-off. Keeps information that dichotomising throws away.', lesson: 'likelihood-ratios' },
+  { term: 'Likelihood ratio (LR)', definition: 'How much more likely a result is in people with the disease than without it. LR+ = sensitivity / (1 − specificity); LR− = (1 − sensitivity) / specificity. Post-test odds = pre-test odds × LR.', lesson: 'likelihood-ratios' },
+  { term: 'McGee shortcut', definition: 'For pre-test probabilities of 10–90%, LRs of 2, 5 and 10 add about 15, 30 and 45 percentage points; 0.5, 0.2 and 0.1 subtract the same.', lesson: 'likelihood-ratios' },
+  { term: 'Natural frequencies', definition: 'Counts of people in a cohort (e.g. “10 of 1,000 have the disease; 9 of them test positive”). The best-supported format for Bayesian reasoning.', lesson: 'base-rates' },
+  { term: 'Negative predictive value (NPV)', definition: 'Proportion of people with a negative result who do not have the disease. Falls as prevalence rises.', lesson: 'predictive-values' },
+  { term: 'Odds', definition: 'Probability of an event divided by the probability it does not happen: p / (1 − p). A probability of 20% is odds of 1 : 4 (0.25).', lesson: 'likelihood-ratios' },
+  { term: 'Overdiagnosis', definition: 'Correct diagnosis of a condition that would never have caused symptoms or death — harm without benefit (e.g. screen-detected small thyroid cancers).', lesson: 'value' },
+  { term: 'PERC rule', definition: 'Eight criteria (age ≥50, heart rate ≥100, SaO₂ <95%, unilateral leg swelling, haemoptysis, recent surgery or trauma, prior VTE, hormone use). If all are absent in a patient with low (<15%) gestalt, PE needs no further testing.', lesson: 'pathways' },
+  { term: 'Positive predictive value (PPV)', definition: 'Proportion of people with a positive result who have the disease. Rises with prevalence.', lesson: 'predictive-values' },
+  { term: 'Pre-analytic error', definition: 'Error introduced before analysis: wrong patient, wrong tube, contamination, haemolysis, delays, improper storage. The commonest source of laboratory error.', lesson: 'preanalytic' },
+  { term: 'Pre-test / post-test probability', definition: 'Probability of disease before / after a test result is taken into account.', lesson: 'likelihood-ratios' },
+  { term: 'Prevalence', definition: 'Proportion of a population that has the condition at a given time.', lesson: 'predictive-values' },
+  { term: 'Pseudohyperkalaemia', definition: 'Falsely high potassium from haemolysis, fist clenching, EDTA contamination, delayed or refrigerated samples, or very high platelet or white-cell counts.', lesson: 'preanalytic' },
+  { term: 'Reference change value (RCV)', definition: 'Smallest difference between two serial results that is unlikely to be due to analytical and biological variation alone: √2 × Z × √(CVA² + CVI²).', lesson: 'variation' },
+  { term: 'Reference interval', definition: 'Usually the central 95% of results in healthy reference individuals. By design, 5% of healthy people fall outside it.', lesson: 'variation' },
+  { term: 'Regression to the mean', definition: 'Extreme measurements tend to be followed by less extreme ones, even without any intervention.', lesson: 'variation' },
+  { term: 'ROC curve', definition: 'Plot of sensitivity against 1 − specificity across all possible cut-offs of a continuous test.', lesson: 'roc' },
+  { term: 'Sensitivity', definition: 'Proportion of people with the disease who test positive: TP / (TP + FN).', lesson: 'accuracy' },
+  { term: 'Series vs parallel testing', definition: 'Series: positive only if all tests are positive (raises specificity). Parallel: positive if any test is positive (raises sensitivity).', lesson: 'sequential' },
+  { term: 'SnNOut / SpPIn', definition: 'Mnemonics: a negative result on a highly Sensitive test rules out; a positive result on a highly Specific test rules in. Unreliable when the other measure is poor — check the LR.', lesson: 'accuracy' },
+  { term: 'Specificity', definition: 'Proportion of people without the disease who test negative: TN / (TN + FP).', lesson: 'accuracy' },
+  { term: 'Spectrum bias', definition: 'Accuracy estimated in very sick versus very healthy people overstates performance in the intermediate patients seen in practice.', lesson: 'accuracy' },
+  { term: 'YEARS algorithm', definition: 'PE pathway: three items (clinical signs of DVT, haemoptysis, PE the most likely diagnosis) plus D-dimer — threshold 1,000 ng/mL with no items, 500 ng/mL with any.', lesson: 'pathways' },
 ];
-
-export function getTermById(id: string): GlossaryTerm | undefined {
-  return glossaryTerms.find(term => term.id === id);
-}
-
-export function searchTerms(query: string): GlossaryTerm[] {
-  const lowerQuery = query.toLowerCase();
-  return glossaryTerms.filter(term =>
-    term.term.toLowerCase().includes(lowerQuery) ||
-    term.definition.toLowerCase().includes(lowerQuery)
-  );
-}
